@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DishGuide | Find Local Restaurants from YouTube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>DishGuide</h1>
+            <p>Paste a YouTube video or stream link, and we'll identify the food and find it nearby!</p>
+        </header>
+
+        <main>
+            <div class="glass-card input-section">
+                <form id="analyze-form">
+                    <div class="input-group">
+                        <input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." required>
+                        <button type="submit" id="submit-btn">
+                            <span class="btn-text">Find Food</span>
+                            <div class="loader hidden" id="btn-loader"></div>
+                        </button>
+                    </div>
+                    <div class="location-status" id="location-status">
+                        <span class="icon">📍</span> Locating you...
+                    </div>
+                </form>
+            </div>
+
+            <div id="results-section" class="hidden">
+                <div class="glass-card dish-result">
+                    <h2>We identified:</h2>
+                    <h3 id="dish-name" class="gradient-text">Loading...</h3>
+                    <p class="confidence">Confidence: <span id="dish-confidence">--</span>%</p>
+                </div>
+
+                <div class="restaurants-header hidden" id="restaurants-header">
+                    <h2>Nearby Places Serving This</h2>
+                </div>
+                
+                <div class="restaurants-grid" id="restaurants-grid">
+                    <!-- Restaurant cards will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
